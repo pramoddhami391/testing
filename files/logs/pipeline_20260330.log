@@ -1,0 +1,57 @@
+2026-03-30 09:31:48,044 | INFO | PIPELINE | ===== START =====
+2026-03-30 09:31:48,205 | INFO | PIPELINE | step 1 done — 250 records \u2192 data/raw/patients_20260330.csv
+2026-03-30 09:31:48,206 | INFO | EXTRACT | reading data/raw/patients_20260330.csv
+2026-03-30 09:31:48,225 | INFO | EXTRACT | 250 rows loaded, 16 columns
+2026-03-30 09:31:48,263 | INFO | TRANSFORM | {'original_rows': 250, 'cleaned_rows': 250, 'rows_removed': 0, 'remaining_nulls': 0}
+2026-03-30 09:31:48,265 | INFO | VALIDATE | no nulls in Name: PASS
+2026-03-30 09:31:48,265 | INFO | VALIDATE | Age between 0-120: PASS
+2026-03-30 09:31:48,265 | INFO | VALIDATE | Billing Amount positive: PASS
+2026-03-30 09:31:48,265 | INFO | VALIDATE | row count >= 200: PASS
+2026-03-30 09:31:48,276 | INFO | LOAD | 250 rows appended to data/db/hospital.db
+2026-03-30 09:31:48,277 | INFO | PIPELINE | step 2 done — ETL complete
+2026-03-30 09:31:48,281 | INFO | REPORT | loaded 250 total rows from DB
+2026-03-30 09:31:48,521 | ERROR | PIPELINE | FAILED — [Errno 2] No such file or directory: 'reports/chart_conditions.png'
+Traceback (most recent call last):
+  File "D:\Python_College Project\testing\files\step4_pipeline.py", line 65, in run_pipeline
+    run_report()
+  File "D:\Python_College Project\testing\files\step3_report.py", line 306, in run_report
+    chart_conditions(df),
+    ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python_College Project\testing\files\step3_report.py", line 74, in chart_conditions
+    plt.savefig(out, dpi=150, bbox_inches="tight")
+  File "C:\Users\pramo\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\pyplot.py", line 1243, in savefig
+    res = fig.savefig(*args, **kwargs)  # type: ignore[func-returns-value]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\pramo\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\figure.py", line 3490, in savefig
+    self.canvas.print_figure(fname, **kwargs)
+  File "C:\Users\pramo\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\backend_bases.py", line 2184, in print_figure
+    result = print_method(
+             ^^^^^^^^^^^^^
+  File "C:\Users\pramo\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\backend_bases.py", line 2040, in <lambda>
+    print_method = functools.wraps(meth)(lambda *args, **kwargs: meth(
+                                                                 ^^^^^
+  File "C:\Users\pramo\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\backends\backend_agg.py", line 481, in print_png
+    self._print_pil(filename_or_obj, "png", pil_kwargs, metadata)
+  File "C:\Users\pramo\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\backends\backend_agg.py", line 430, in _print_pil
+    mpl.image.imsave(
+  File "C:\Users\pramo\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\image.py", line 1634, in imsave
+    image.save(fname, **pil_kwargs)
+  File "C:\Users\pramo\AppData\Local\Programs\Python\Python311\Lib\site-packages\PIL\Image.py", line 2591, in save
+    fp = builtins.open(filename, "w+b")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'reports/chart_conditions.png'
+2026-03-30 09:39:54,716 | INFO | PIPELINE | ===== START =====
+2026-03-30 09:39:54,853 | INFO | PIPELINE | step 1 done — 250 records \u2192 data/raw/patients_20260330.csv
+2026-03-30 09:39:54,853 | INFO | EXTRACT | reading data/raw/patients_20260330.csv
+2026-03-30 09:39:54,876 | INFO | EXTRACT | 250 rows loaded, 16 columns
+2026-03-30 09:39:54,890 | INFO | TRANSFORM | {'original_rows': 250, 'cleaned_rows': 250, 'rows_removed': 0, 'remaining_nulls': 0}
+2026-03-30 09:39:54,891 | INFO | VALIDATE | no nulls in Name: PASS
+2026-03-30 09:39:54,891 | INFO | VALIDATE | Age between 0-120: PASS
+2026-03-30 09:39:54,891 | INFO | VALIDATE | Billing Amount positive: PASS
+2026-03-30 09:39:54,891 | INFO | VALIDATE | row count >= 200: PASS
+2026-03-30 09:39:54,896 | INFO | LOAD | 250 rows appended to data/db/hospital.db
+2026-03-30 09:39:54,896 | INFO | PIPELINE | step 2 done — ETL complete
+2026-03-30 09:39:54,903 | INFO | REPORT | loaded 500 total rows from DB
+2026-03-30 09:39:55,563 | INFO | REPORT | PDF saved \u2192 reports/hospital_report_2026-03-30.pdf
+2026-03-30 09:39:55,565 | INFO | PIPELINE | step 3 done — report generated
+2026-03-30 09:39:55,565 | INFO | PIPELINE | ===== DONE in 0s =====
